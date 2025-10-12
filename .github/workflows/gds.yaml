@@ -8,14 +8,27 @@ jobs:
   gds:
     runs-on: ubuntu-24.04
     steps:
-      - name: checkout repo
-        uses: actions/checkout@v4
-        with:
+       - name: Maximize build space
+         uses: easimon/maximize-build-space@v10
+         with:
+          root-reserve-mb: 1024
+          swap-size-mb: 4096
+          remove-dotnet: 'true'
+          remove-android: 'true'
+          remove-haskell: 'true'
+
+       - name: Check disk
+         run: df -h
+
+    
+       - name: checkout repo
+         uses: actions/checkout@v4
+         with:
           submodules: recursive
 
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@tt10
-        with:
+       - name: Build GDS
+         uses: TinyTapeout/tt-gds-action@tt10
+         with:
           flow: openlane2
 
   precheck:
